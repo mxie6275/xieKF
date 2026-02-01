@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>前端三件套示例</title>
+    
+    <!-- 2. CSS 样式部分 -->
+    <style>
+        /* 设置页面居中和背景 */
+        body {
+            text-align: center;
+            padding-top: 100px;
+            background-color: #f0f0f0;
+            font-family: Arial, sans-serif;
+        }
+
+        /* 定义方块的样式 */
+        #colorBox {
+            width: 200px;
+            height: 200px;
+            background-color: #3498db; /* 初始蓝色 */
+            margin: 20px auto; /* 居中 */
+            transition: background-color 0.3s; /* 颜色变化加个动画 */
+        }
+
+        /* 按钮样式 */
+        button {
+            padding: 10px 20px;
+            font-size: 16px;
+            background-color: #2c3e50;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #1a252f;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 1. HTML 结构部分 -->
+    <h1>欢迎来到前端世界！</h1>
+    <div id="colorBox"></div>
+    <button onclick="changeColor()">点击变色</button>
+
+    <!-- 3. JavaScript 交互部分 -->
+    <script>
+        function changeColor() {
+            // 1. 找到那个方块
+            var box = document.getElementById("colorBox");
+            
+            // 2. 生成一个随机颜色
+            var randomColor = '#' + Math.floor(Math.random()*16777215).toString(16);
+            
+            // 3. 把方块的颜色改成随机色
+            box.style.backgroundColor = randomColor;
+        }
+    </script>
+
+</body>
+</html>
